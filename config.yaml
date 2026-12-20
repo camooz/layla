@@ -1,0 +1,50 @@
+server:
+  grpc_addr: ":50051"
+  metrics_addr: ":9090"
+  shutdown_timeout: 10s
+  max_recv_msg_size: 4194304
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  dial_timeout: 2s
+  read_timeout: 500ms
+  write_timeout: 500ms
+  pool_size: 20
+  key_prefix: "ratel:"
+
+telemetry:
+  service_name: "ratel"
+  # Leave empty to disable OTLP trace export. Use host:port, for example
+  # "localhost:4317" or "otel-collector:4317" in Compose.
+  otlp_endpoint: ""
+  otlp_insecure: true
+  metrics_enabled: true
+
+log:
+  level: "info" # debug | info | warn | error
+  format: "json" # json | text
+
+limits:
+  # Used when neither the route nor the tenant has an override.
+  default:
+    rate_per_second: 10
+    burst: 20
+    fail_open: false
+    key_ttl: 10m
+
+  # Route overrides win over tenant overrides.
+  routes:
+    "GET /health":
+      rate_per_second: 100
+      burst: 200
+      fail_open: true
+      key_ttl: 5m
+
+  tenants:
+    "acme":
+      rate_per_second: 1000
+      burst: 2000
+      fail_open: false
+      key_ttl: 15m
