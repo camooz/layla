@@ -19,16 +19,16 @@ services:
       - "4317:4317"
       - "4318:4318"
 
-  ratel:
+  layla:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
       args:
         VERSION: dev
     environment:
-      RATEL_REDIS_ADDR: "redis:6379"
-      RATEL_OTLP_ENDPOINT: "otel-collector:4317"
-      RATEL_LOG_FORMAT: "text"
+      LAYLA_REDIS_ADDR: "redis:6379"
+      LAYLA_OTLP_ENDPOINT: "otel-collector:4317"
+      LAYLA_LOG_FORMAT: "text"
     ports:
       - "50051:50051"
       - "9090:9090"

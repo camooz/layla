@@ -2,9 +2,9 @@
 // versions:
 // 	protoc-gen-go v1.36.9
 // 	protoc        v3.21.12
-// source: api/proto/v1/ratel.proto
+// source: api/proto/v1/layla.proto
 
-package ratelv1
+package laylav1
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -38,7 +38,7 @@ type AllowRequest struct {
 
 func (x *AllowRequest) Reset() {
 	*x = AllowRequest{}
-	mi := &file_api_proto_v1_ratel_proto_msgTypes[0]
+	mi := &file_api_proto_v1_layla_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -50,7 +50,7 @@ func (x *AllowRequest) String() string {
 func (*AllowRequest) ProtoMessage() {}
 
 func (x *AllowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_ratel_proto_msgTypes[0]
+	mi := &file_api_proto_v1_layla_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -63,7 +63,7 @@ func (x *AllowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllowRequest.ProtoReflect.Descriptor instead.
 func (*AllowRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_ratel_proto_rawDescGZIP(), []int{0}
+	return file_api_proto_v1_layla_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *AllowRequest) GetKey() string {
@@ -109,7 +109,7 @@ type AllowResponse struct {
 
 func (x *AllowResponse) Reset() {
 	*x = AllowResponse{}
-	mi := &file_api_proto_v1_ratel_proto_msgTypes[1]
+	mi := &file_api_proto_v1_layla_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -121,7 +121,7 @@ func (x *AllowResponse) String() string {
 func (*AllowResponse) ProtoMessage() {}
 
 func (x *AllowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_ratel_proto_msgTypes[1]
+	mi := &file_api_proto_v1_layla_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -134,7 +134,7 @@ func (x *AllowResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllowResponse.ProtoReflect.Descriptor instead.
 func (*AllowResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_ratel_proto_rawDescGZIP(), []int{1}
+	return file_api_proto_v1_layla_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *AllowResponse) GetAllowed() bool {
@@ -179,11 +179,11 @@ func (x *AllowResponse) GetDegraded() bool {
 	return false
 }
 
-var File_api_proto_v1_ratel_proto protoreflect.FileDescriptor
+var File_api_proto_v1_layla_proto protoreflect.FileDescriptor
 
-const file_api_proto_v1_ratel_proto_rawDesc = "" +
+const file_api_proto_v1_layla_proto_rawDesc = "" +
 	"\n" +
-	"\x18api/proto/v1/ratel.proto\x12\bratel.v1\"b\n" +
+	"\x18api/proto/v1/layla.proto\x12\blayla.v1\"b\n" +
 	"\fAllowRequest\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05route\x18\x02 \x01(\tR\x05route\x12\x16\n" +
@@ -197,28 +197,28 @@ const file_api_proto_v1_ratel_proto_rawDesc = "" +
 	"\x0ereset_after_ms\x18\x05 \x01(\x03R\fresetAfterMs\x12\x1a\n" +
 	"\bdegraded\x18\x06 \x01(\bR\bdegraded2G\n" +
 	"\vRateLimiter\x128\n" +
-	"\x05Allow\x12\x16.ratel.v1.AllowRequest\x1a\x17.ratel.v1.AllowResponseB/Z-github.com/gustavo/ratel/api/proto/v1;ratelv1b\x06proto3"
+	"\x05Allow\x12\x16.layla.v1.AllowRequest\x1a\x17.layla.v1.AllowResponseB/Z-github.com/gustavo/layla/api/proto/v1;laylav1b\x06proto3"
 
 var (
-	file_api_proto_v1_ratel_proto_rawDescOnce sync.Once
-	file_api_proto_v1_ratel_proto_rawDescData []byte
+	file_api_proto_v1_layla_proto_rawDescOnce sync.Once
+	file_api_proto_v1_layla_proto_rawDescData []byte
 )
 
-func file_api_proto_v1_ratel_proto_rawDescGZIP() []byte {
-	file_api_proto_v1_ratel_proto_rawDescOnce.Do(func() {
-		file_api_proto_v1_ratel_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_api_proto_v1_ratel_proto_rawDesc), len(file_api_proto_v1_ratel_proto_rawDesc)))
+func file_api_proto_v1_layla_proto_rawDescGZIP() []byte {
+	file_api_proto_v1_layla_proto_rawDescOnce.Do(func() {
+		file_api_proto_v1_layla_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_api_proto_v1_layla_proto_rawDesc), len(file_api_proto_v1_layla_proto_rawDesc)))
 	})
-	return file_api_proto_v1_ratel_proto_rawDescData
+	return file_api_proto_v1_layla_proto_rawDescData
 }
 
-var file_api_proto_v1_ratel_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_api_proto_v1_ratel_proto_goTypes = []any{
-	(*AllowRequest)(nil),  // 0: ratel.v1.AllowRequest
-	(*AllowResponse)(nil), // 1: ratel.v1.AllowResponse
+var file_api_proto_v1_layla_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_api_proto_v1_layla_proto_goTypes = []any{
+	(*AllowRequest)(nil),  // 0: layla.v1.AllowRequest
+	(*AllowResponse)(nil), // 1: layla.v1.AllowResponse
 }
-var file_api_proto_v1_ratel_proto_depIdxs = []int32{
-	0, // 0: ratel.v1.RateLimiter.Allow:input_type -> ratel.v1.AllowRequest
-	1, // 1: ratel.v1.RateLimiter.Allow:output_type -> ratel.v1.AllowResponse
+var file_api_proto_v1_layla_proto_depIdxs = []int32{
+	0, // 0: layla.v1.RateLimiter.Allow:input_type -> layla.v1.AllowRequest
+	1, // 1: layla.v1.RateLimiter.Allow:output_type -> layla.v1.AllowResponse
 	1, // [1:2] is the sub-list for method output_type
 	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
@@ -226,26 +226,26 @@ var file_api_proto_v1_ratel_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_api_proto_v1_ratel_proto_init() }
-func file_api_proto_v1_ratel_proto_init() {
-	if File_api_proto_v1_ratel_proto != nil {
+func init() { file_api_proto_v1_layla_proto_init() }
+func file_api_proto_v1_layla_proto_init() {
+	if File_api_proto_v1_layla_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_v1_ratel_proto_rawDesc), len(file_api_proto_v1_ratel_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_v1_layla_proto_rawDesc), len(file_api_proto_v1_layla_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_api_proto_v1_ratel_proto_goTypes,
-		DependencyIndexes: file_api_proto_v1_ratel_proto_depIdxs,
-		MessageInfos:      file_api_proto_v1_ratel_proto_msgTypes,
+		GoTypes:           file_api_proto_v1_layla_proto_goTypes,
+		DependencyIndexes: file_api_proto_v1_layla_proto_depIdxs,
+		MessageInfos:      file_api_proto_v1_layla_proto_msgTypes,
 	}.Build()
-	File_api_proto_v1_ratel_proto = out.File
-	file_api_proto_v1_ratel_proto_goTypes = nil
-	file_api_proto_v1_ratel_proto_depIdxs = nil
+	File_api_proto_v1_layla_proto = out.File
+	file_api_proto_v1_layla_proto_goTypes = nil
+	file_api_proto_v1_layla_proto_depIdxs = nil
 }

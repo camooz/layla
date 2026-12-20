@@ -15,9 +15,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	ratelv1 "github.com/gustavo/ratel/api/proto/v1"
-	"github.com/gustavo/ratel/internal/limiter"
-	"github.com/gustavo/ratel/internal/telemetry"
+	laylav1 "github.com/gustavo/layla/api/proto/v1"
+	"github.com/gustavo/layla/internal/limiter"
+	"github.com/gustavo/layla/internal/telemetry"
 )
 
 const (
@@ -25,9 +25,9 @@ const (
 	maxSelectorLength = 256
 )
 
-// Service implements ratelv1.RateLimiterServer.
+// Service implements laylav1.RateLimiterServer.
 type Service struct {
-	ratelv1.UnimplementedRateLimiterServer
+	laylav1.UnimplementedRateLimiterServer
 
 	limiter *limiter.Limiter
 	logger  *slog.Logger
@@ -44,13 +44,13 @@ func New(rateLimiter *limiter.Limiter, logger *slog.Logger, metrics *telemetry.M
 		limiter: rateLimiter,
 		logger:  logger,
 		metrics: metrics,
-		tracer:  otel.Tracer("github.com/gustavo/ratel/server"),
+		tracer:  otel.Tracer("github.com/gustavo/layla/server"),
 	}
 }
 
 // Allow evaluates one token-bucket request.
-func (s *Service) Allow(ctx context.Context, req *ratelv1.AllowRequest) (*ratelv1.AllowResponse, error) {
-	ctx, span := s.tracer.Start(ctx, "ratel.v1.RateLimiter/Allow")
+func (s *Service) Allow(ctx context.Context, req *laylav1.AllowRequest) (*laylav1.AllowResponse, error) {
+	ctx, span := s.tracer.Start(ctx, "layla.v1.RateLimiter/Allow")
 	defer span.End()
 
 	if req == nil {
@@ -83,9 +83,9 @@ func (s *Service) Allow(ctx context.Context, req *ratelv1.AllowRequest) (*ratelv
 	}
 
 	span.SetAttributes(
-		attribute.String("ratel.route", route),
-		attribute.String("ratel.tenant", tenant),
-		attribute.Int64("ratel.cost", cost),
+		attribute.String("layla.route", route),
+		attribute.String("layla.tenant", tenant),
+		attribute.Int64("layla.cost", cost),
 	)
 
 	decision, err := s.limiter.Allow(ctx, key, route, tenant, cost)
@@ -102,12 +102,12 @@ func (s *Service) Allow(ctx context.Context, req *ratelv1.AllowRequest) (*ratelv
 	}
 
 	span.SetAttributes(
-		attribute.Bool("ratel.allowed", decision.Allowed),
-		attribute.Bool("ratel.degraded", decision.Degraded),
+		attribute.Bool("layla.allowed", decision.Allowed),
+		attribute.Bool("layla.degraded", decision.Degraded),
 	)
 	s.metrics.RecordDecision(ctx, decision.Allowed, decision.Degraded, route, tenant)
 
-	return &ratelv1.AllowResponse{
+	return &laylav1.AllowResponse{
 		Allowed:      decision.Allowed,
 		Remaining:    decision.Remaining,
 		Limit:        decision.Limit,

@@ -10,7 +10,7 @@ import (
 	"go.opentelemetry.io/otel/metric"
 )
 
-const meterName = "github.com/gustavo/ratel"
+const meterName = "github.com/gustavo/layla"
 
 // Metrics holds the service's metric instruments.
 type Metrics struct {
@@ -24,7 +24,7 @@ func NewMetrics() (*Metrics, error) {
 	meter := otel.Meter(meterName)
 
 	requests, err := meter.Int64Counter(
-		"ratel.grpc.requests",
+		"layla.grpc.requests",
 		metric.WithDescription("Total gRPC requests handled"),
 		metric.WithUnit("{request}"),
 	)
@@ -32,7 +32,7 @@ func NewMetrics() (*Metrics, error) {
 		return nil, fmt.Errorf("create requests counter: %w", err)
 	}
 	duration, err := meter.Float64Histogram(
-		"ratel.grpc.request.duration",
+		"layla.grpc.request.duration",
 		metric.WithDescription("gRPC request duration"),
 		metric.WithUnit("s"),
 	)
@@ -40,7 +40,7 @@ func NewMetrics() (*Metrics, error) {
 		return nil, fmt.Errorf("create duration histogram: %w", err)
 	}
 	decisions, err := meter.Int64Counter(
-		"ratel.limiter.decisions",
+		"layla.limiter.decisions",
 		metric.WithDescription("Rate-limit decisions by outcome"),
 		metric.WithUnit("{decision}"),
 	)

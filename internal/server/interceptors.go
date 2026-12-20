@@ -10,7 +10,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/gustavo/ratel/internal/telemetry"
+	"github.com/gustavo/layla/internal/telemetry"
 )
 
 // LoggingInterceptor records method, status code, duration, and metrics.

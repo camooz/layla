@@ -9,7 +9,7 @@ import (
 
 	goredis "github.com/redis/go-redis/v9"
 
-	"github.com/gustavo/ratel/internal/limiter"
+	"github.com/gustavo/layla/internal/limiter"
 )
 
 // Config controls the Redis client.
@@ -53,7 +53,7 @@ func New(cfg Config, script string) (*Store, error) {
 		WriteTimeout:          cfg.WriteTimeout,
 		PoolSize:              cfg.PoolSize,
 		ContextTimeoutEnabled: true,
-		ClientName:            "ratel",
+		ClientName:            "layla",
 	})
 
 	return &Store{

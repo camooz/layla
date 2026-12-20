@@ -3,9 +3,9 @@ import { check } from 'k6';
 
 const client = new grpc.Client();
 // Run from the repository root so this relative path resolves.
-client.load([], 'api/proto/v1/ratel.proto');
+client.load([], 'api/proto/v1/layla.proto');
 
-const address = __ENV.RATEL_ADDR || 'localhost:50051';
+const address = __ENV.LAYLA_ADDR || 'localhost:50051';
 
 export const options = {
   vus: Number(__ENV.VUS || 20),
@@ -17,7 +17,7 @@ export const options = {
 
 export default function () {
   client.connect(address, { plaintext: true });
-  const response = client.invoke('ratel.v1.RateLimiter/Allow', {
+  const response = client.invoke('layla.v1.RateLimiter/Allow', {
     key: `k6-${__VU}-${__ITER}`,
     route: 'GET /load',
     tenant: 'k6',

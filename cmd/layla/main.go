@@ -1,4 +1,4 @@
-// Command ratel runs the distributed token-bucket rate limiter service.
+// Command layla runs the distributed token-bucket rate limiter service.
 package main
 
 import (
@@ -24,19 +24,19 @@ import (
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 	"google.golang.org/grpc/reflection"
 
-	ratelv1 "github.com/gustavo/ratel/api/proto/v1"
-	"github.com/gustavo/ratel/internal/config"
-	"github.com/gustavo/ratel/internal/limiter"
-	"github.com/gustavo/ratel/internal/server"
-	redisstore "github.com/gustavo/ratel/internal/store/redis"
-	"github.com/gustavo/ratel/internal/telemetry"
+	laylav1 "github.com/gustavo/layla/api/proto/v1"
+	"github.com/gustavo/layla/internal/config"
+	"github.com/gustavo/layla/internal/limiter"
+	"github.com/gustavo/layla/internal/server"
+	redisstore "github.com/gustavo/layla/internal/store/redis"
+	"github.com/gustavo/layla/internal/telemetry"
 )
 
 var version = "dev"
 
 func main() {
 	if err := run(); err != nil {
-		slog.Error("ratel exited", "error", err)
+		slog.Error("layla exited", "error", err)
 		os.Exit(1)
 	}
 }
@@ -44,7 +44,7 @@ func main() {
 func run() error {
 	configPath := flag.String(
 		"config",
-		envDefault("RATEL_CONFIG", "config.yaml"),
+		envDefault("LAYLA_CONFIG", "config.yaml"),
 		"path to the YAML configuration file (use - for stdin)",
 	)
 	showVersion := flag.Bool("version", false, "print the version and exit")
@@ -127,12 +127,12 @@ func run() error {
 			server.RecoveryInterceptor(logger),
 		),
 	)
-	ratelv1.RegisterRateLimiterServer(grpcServer, server.New(rateLimiter, logger, metrics))
+	laylav1.RegisterRateLimiterServer(grpcServer, server.New(rateLimiter, logger, metrics))
 
 	healthServer := health.NewServer()
 	healthpb.RegisterHealthServer(grpcServer, healthServer)
 	healthServer.SetServingStatus("", healthpb.HealthCheckResponse_SERVING)
-	healthServer.SetServingStatus("ratel.v1.RateLimiter", healthpb.HealthCheckResponse_SERVING)
+	healthServer.SetServingStatus("layla.v1.RateLimiter", healthpb.HealthCheckResponse_SERVING)
 	reflection.Register(grpcServer)
 
 	listener, err := net.Listen("tcp", cfg.Server.GRPCAddr)

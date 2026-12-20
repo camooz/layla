@@ -17,9 +17,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
-	ratelv1 "github.com/gustavo/ratel/api/proto/v1"
-	"github.com/gustavo/ratel/internal/limiter"
-	"github.com/gustavo/ratel/internal/server"
+	laylav1 "github.com/gustavo/layla/api/proto/v1"
+	"github.com/gustavo/layla/internal/limiter"
+	"github.com/gustavo/layla/internal/server"
 )
 
 type stubStore struct {
@@ -46,7 +46,7 @@ func (s *stubStore) snapshot() (calls int, key string, cost int64) {
 	return s.calls, s.key, s.cost
 }
 
-func startTestClient(t *testing.T, store limiter.Store, policy limiter.Policy) ratelv1.RateLimiterClient {
+func startTestClient(t *testing.T, store limiter.Store, policy limiter.Policy) laylav1.RateLimiterClient {
 	t.Helper()
 
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
@@ -60,7 +60,7 @@ func startTestClient(t *testing.T, store limiter.Store, policy limiter.Policy) r
 		server.LoggingInterceptor(logger, nil),
 		server.RecoveryInterceptor(logger),
 	))
-	ratelv1.RegisterRateLimiterServer(grpcServer, server.New(rateLimiter, logger, nil))
+	laylav1.RegisterRateLimiterServer(grpcServer, server.New(rateLimiter, logger, nil))
 	go func() {
 		_ = grpcServer.Serve(listener)
 	}()
@@ -81,7 +81,7 @@ func startTestClient(t *testing.T, store limiter.Store, policy limiter.Policy) r
 	t.Cleanup(func() {
 		_ = conn.Close()
 	})
-	return ratelv1.NewRateLimiterClient(conn)
+	return laylav1.NewRateLimiterClient(conn)
 }
 
 func TestAllowReturnsDecision(t *testing.T) {
@@ -99,7 +99,7 @@ func TestAllowReturnsDecision(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	resp, err := client.Allow(ctx, &ratelv1.AllowRequest{Key: "bucket", Route: "r", Tenant: "t"})
+	resp, err := client.Allow(ctx, &laylav1.AllowRequest{Key: "bucket", Route: "r", Tenant: "t"})
 	if err != nil {
 		t.Fatalf("Allow: %v", err)
 	}
@@ -126,13 +126,13 @@ func TestAllowRejectsInvalidRequests(t *testing.T) {
 
 	tests := []struct {
 		name string
-		req  *ratelv1.AllowRequest
+		req  *laylav1.AllowRequest
 	}{
-		{name: "empty key", req: &ratelv1.AllowRequest{}},
-		{name: "negative cost", req: &ratelv1.AllowRequest{Key: "bucket", Cost: -1}},
-		{name: "long key", req: &ratelv1.AllowRequest{Key: strings.Repeat("k", 513)}},
-		{name: "long route", req: &ratelv1.AllowRequest{Key: "bucket", Route: strings.Repeat("r", 257)}},
-		{name: "long tenant", req: &ratelv1.AllowRequest{Key: "bucket", Tenant: strings.Repeat("t", 257)}},
+		{name: "empty key", req: &laylav1.AllowRequest{}},
+		{name: "negative cost", req: &laylav1.AllowRequest{Key: "bucket", Cost: -1}},
+		{name: "long key", req: &laylav1.AllowRequest{Key: strings.Repeat("k", 513)}},
+		{name: "long route", req: &laylav1.AllowRequest{Key: "bucket", Route: strings.Repeat("r", 257)}},
+		{name: "long tenant", req: &laylav1.AllowRequest{Key: "bucket", Tenant: strings.Repeat("t", 257)}},
 	}
 
 	for _, tt := range tests {
@@ -163,7 +163,7 @@ func TestAllowFailOpenFallback(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	resp, err := client.Allow(ctx, &ratelv1.AllowRequest{Key: "bucket"})
+	resp, err := client.Allow(ctx, &laylav1.AllowRequest{Key: "bucket"})
 	if err != nil {
 		t.Fatalf("Allow: %v", err)
 	}
@@ -185,7 +185,7 @@ func TestAllowFailClosedFallback(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	resp, err := client.Allow(ctx, &ratelv1.AllowRequest{Key: "bucket"})
+	resp, err := client.Allow(ctx, &laylav1.AllowRequest{Key: "bucket"})
 	if err != nil {
 		t.Fatalf("Allow: %v", err)
 	}

@@ -12,10 +12,10 @@ redis:
   read_timeout: 500ms
   write_timeout: 500ms
   pool_size: 20
-  key_prefix: "ratel:"
+  key_prefix: "layla:"
 
 telemetry:
-  service_name: "ratel"
+  service_name: "layla"
   # Leave empty to disable OTLP trace export. Use host:port, for example
   # "localhost:4317" or "otel-collector:4317" in Compose.
   otlp_endpoint: ""

@@ -17,7 +17,7 @@ func TestRecoveryInterceptor(t *testing.T) {
 	_, err := interceptor(
 		context.Background(),
 		nil,
-		&grpc.UnaryServerInfo{FullMethod: "/ratel.v1.RateLimiter/Allow"},
+		&grpc.UnaryServerInfo{FullMethod: "/layla.v1.RateLimiter/Allow"},
 		func(context.Context, any) (any, error) {
 			panic("boom")
 		},
@@ -33,7 +33,7 @@ func TestLoggingInterceptorPassesThrough(t *testing.T) {
 	resp, err := interceptor(
 		context.Background(),
 		"request",
-		&grpc.UnaryServerInfo{FullMethod: "/ratel.v1.RateLimiter/Allow"},
+		&grpc.UnaryServerInfo{FullMethod: "/layla.v1.RateLimiter/Allow"},
 		func(context.Context, any) (any, error) {
 			return "response", nil
 		},
@@ -48,7 +48,7 @@ func TestLoggingInterceptorPassesThrough(t *testing.T) {
 	if _, err := interceptor(
 		context.Background(),
 		"request",
-		&grpc.UnaryServerInfo{FullMethod: "/ratel.v1.RateLimiter/Allow"},
+		&grpc.UnaryServerInfo{FullMethod: "/layla.v1.RateLimiter/Allow"},
 		func(context.Context, any) (any, error) {
 			return nil, errors.New("handler failed")
 		},

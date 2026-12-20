@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package ratel.v1;
+package layla.v1;
 
-option go_package = "github.com/gustavo/ratel/api/proto/v1;ratelv1";
+option go_package = "github.com/gustavo/layla/api/proto/v1;laylav1";
 
 // RateLimiter exposes a distributed token-bucket decision API.
 service RateLimiter {

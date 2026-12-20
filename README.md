@@ -1,4 +1,4 @@
-# ratel
+# layla
 
 Distributed token-bucket rate limiter service in Go over gRPC, backed by Redis and instrumented with OpenTelemetry.
 
@@ -12,7 +12,7 @@ Distributed token-bucket rate limiter service in Go over gRPC, backed by Redis a
 
 ## Quick Start
 
-Docker Compose starts Redis, an OpenTelemetry collector, and ratel:
+Docker Compose starts Redis, an OpenTelemetry collector, and layla:
 
 ```sh
 make compose-up
@@ -21,7 +21,7 @@ make compose-up
 Or run locally with Redis listening on `localhost:6379`:
 
 ```sh
-go run ./cmd/ratel -config config.yaml
+go run ./cmd/layla -config config.yaml
 ```
 
 The gRPC server listens on `:50051`; health and metrics are served on `:9090`:
@@ -37,23 +37,23 @@ Example request with `grpcurl`:
 ```sh
 grpcurl -plaintext \
   -d '{"key":"acme:POST /orders:user:42","route":"POST /orders","tenant":"acme","cost":1}' \
-  localhost:50051 ratel.v1.RateLimiter/Allow
+  localhost:50051 layla.v1.RateLimiter/Allow
 ```
 
-The service exposes `ratel.v1.RateLimiter/Allow`. `cost` defaults to `1`; `route` and `tenant` select policy overrides but are not part of the bucket key. Clients should include tenant/route/user identity in `key`.
+The service exposes `layla.v1.RateLimiter/Allow`. `cost` defaults to `1`; `route` and `tenant` select policy overrides but are not part of the bucket key. Clients should include tenant/route/user identity in `key`.
 
 ## Configuration
 
-`config.yaml` is the local development configuration. `-config` (or `RATEL_CONFIG`) selects another file; `-config -` reads stdin. Environment overrides:
+`config.yaml` is the local development configuration. `-config` (or `LAYLA_CONFIG`) selects another file; `-config -` reads stdin. Environment overrides:
 
 | Variable | Purpose |
 | --- | --- |
-| `RATEL_GRPC_ADDR` | gRPC listen address |
-| `RATEL_METRICS_ADDR` | HTTP health/metrics listen address |
-| `RATEL_REDIS_ADDR`, `RATEL_REDIS_PASSWORD`, `RATEL_REDIS_DB` | Redis connection |
-| `RATEL_OTLP_ENDPOINT` | OTLP trace endpoint (`host:port`); empty disables trace export |
-| `RATEL_METRICS_ENABLED` | Enable Prometheus metrics |
-| `RATEL_LOG_LEVEL`, `RATEL_LOG_FORMAT` | `debug/info/warn/error`, `json/text` |
+| `LAYLA_GRPC_ADDR` | gRPC listen address |
+| `LAYLA_METRICS_ADDR` | HTTP health/metrics listen address |
+| `LAYLA_REDIS_ADDR`, `LAYLA_REDIS_PASSWORD`, `LAYLA_REDIS_DB` | Redis connection |
+| `LAYLA_OTLP_ENDPOINT` | OTLP trace endpoint (`host:port`); empty disables trace export |
+| `LAYLA_METRICS_ENABLED` | Enable Prometheus metrics |
+| `LAYLA_LOG_LEVEL`, `LAYLA_LOG_FORMAT` | `debug/info/warn/error`, `json/text` |
 
 Policy resolution is `default -> tenant -> route`; a route override wins when both match. Route and tenant policies inherit any omitted `rate_per_second`, `burst`, `key_ttl`, or `fail_open` from `limits.default`. When Redis is unavailable, `fail_open: true` allows traffic and marks the response `degraded: true`; `fail_open: false` denies it. Redis keys are namespaced with `redis.key_prefix`.
 
@@ -68,7 +68,7 @@ make vet                  # go vet ./...
 make test                 # unit tests
 make test-race            # unit tests with -race
 make test-integration     # build-tagged testcontainers suite; requires Docker
-make build                # bin/ratel
+make build                # bin/layla
 make proto                # regenerate api/proto/v1/*.pb.go
 make vuln                 # govulncheck
 ```
@@ -79,7 +79,7 @@ Integration tests use the `integration` build tag and `testcontainers-go`, so th
 
 ```sh
 k6 run test/integration/load.js
-# override target with RATEL_ADDR=host:50051
+# override target with LAYLA_ADDR=host:50051
 ```
 
 Proto generation requires `protoc`, `protoc-gen-go`, and `protoc-gen-go-grpc` on `PATH`; generated stubs are committed under `api/proto/v1/`.
@@ -96,7 +96,7 @@ Proto generation requires `protoc`, `protoc-gen-go`, and `protoc-gen-go-grpc` on
 
 ```text
 ├── api/proto/v1/          # .proto definitions & generated Go stubs
-├── cmd/ratel/             # Entrypoint, config loading, signal handling
+├── cmd/layla/             # Entrypoint, config loading, signal handling
 ├── internal/
 │   ├── config/            # YAML loading, env overrides, policy inheritance
 │   ├── limiter/           # Token-bucket domain logic, policy resolver, Lua script

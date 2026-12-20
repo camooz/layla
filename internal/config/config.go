@@ -1,4 +1,4 @@
-// Package config loads and validates the ratel YAML configuration.
+// Package config loads and validates the layla YAML configuration.
 package config
 
 import (
@@ -13,7 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/gustavo/ratel/internal/limiter"
+	"github.com/gustavo/layla/internal/limiter"
 )
 
 // Duration is a time.Duration that unmarshals from Go duration strings such as "500ms".
@@ -177,10 +177,10 @@ func Default() Config {
 			ReadTimeout:  Duration(500 * time.Millisecond),
 			WriteTimeout: Duration(500 * time.Millisecond),
 			PoolSize:     20,
-			KeyPrefix:    "ratel:",
+			KeyPrefix:    "layla:",
 		},
 		Telemetry: TelemetryConfig{
-			ServiceName:    "ratel",
+			ServiceName:    "layla",
 			OTLPInsecure:   true,
 			MetricsEnabled: true,
 		},
@@ -249,13 +249,13 @@ func applyEnv(cfg *Config) error {
 		name   string
 		target *string
 	}{
-		{"RATEL_GRPC_ADDR", &cfg.Server.GRPCAddr},
-		{"RATEL_METRICS_ADDR", &cfg.Server.MetricsAddr},
-		{"RATEL_REDIS_ADDR", &cfg.Redis.Addr},
-		{"RATEL_REDIS_PASSWORD", &cfg.Redis.Password},
-		{"RATEL_OTLP_ENDPOINT", &cfg.Telemetry.OTLPEndpoint},
-		{"RATEL_LOG_LEVEL", &cfg.Log.Level},
-		{"RATEL_LOG_FORMAT", &cfg.Log.Format},
+		{"LAYLA_GRPC_ADDR", &cfg.Server.GRPCAddr},
+		{"LAYLA_METRICS_ADDR", &cfg.Server.MetricsAddr},
+		{"LAYLA_REDIS_ADDR", &cfg.Redis.Addr},
+		{"LAYLA_REDIS_PASSWORD", &cfg.Redis.Password},
+		{"LAYLA_OTLP_ENDPOINT", &cfg.Telemetry.OTLPEndpoint},
+		{"LAYLA_LOG_LEVEL", &cfg.Log.Level},
+		{"LAYLA_LOG_FORMAT", &cfg.Log.Format},
 	}
 	for _, override := range overrides {
 		if value, ok := os.LookupEnv(override.name); ok {
@@ -263,17 +263,17 @@ func applyEnv(cfg *Config) error {
 		}
 	}
 
-	if value, ok := os.LookupEnv("RATEL_REDIS_DB"); ok {
+	if value, ok := os.LookupEnv("LAYLA_REDIS_DB"); ok {
 		parsed, err := strconv.Atoi(value)
 		if err != nil {
-			return fmt.Errorf("RATEL_REDIS_DB: %w", err)
+			return fmt.Errorf("LAYLA_REDIS_DB: %w", err)
 		}
 		cfg.Redis.DB = parsed
 	}
-	if value, ok := os.LookupEnv("RATEL_METRICS_ENABLED"); ok {
+	if value, ok := os.LookupEnv("LAYLA_METRICS_ENABLED"); ok {
 		parsed, err := strconv.ParseBool(value)
 		if err != nil {
-			return fmt.Errorf("RATEL_METRICS_ENABLED: %w", err)
+			return fmt.Errorf("LAYLA_METRICS_ENABLED: %w", err)
 		}
 		cfg.Telemetry.MetricsEnabled = parsed
 	}

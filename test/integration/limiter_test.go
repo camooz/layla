@@ -13,8 +13,8 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
-	"github.com/gustavo/ratel/internal/limiter"
-	redisstore "github.com/gustavo/ratel/internal/store/redis"
+	"github.com/gustavo/layla/internal/limiter"
+	redisstore "github.com/gustavo/layla/internal/store/redis"
 )
 
 func TestTokenBucketAgainstRedis(t *testing.T) {
@@ -55,7 +55,7 @@ func TestTokenBucketAgainstRedis(t *testing.T) {
 		ReadTimeout:  500 * time.Millisecond,
 		WriteTimeout: 500 * time.Millisecond,
 		PoolSize:     4,
-		KeyPrefix:    "ratel-test:",
+		KeyPrefix:    "layla-test:",
 	}, limiter.TokenBucketScript)
 	if err != nil {
 		t.Fatalf("redisstore.New: %v", err)

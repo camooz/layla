@@ -1,4 +1,4 @@
-module github.com/gustavo/ratel
+module github.com/gustavo/layla
 
 go 1.26.0
 

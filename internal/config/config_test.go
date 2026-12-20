@@ -88,11 +88,11 @@ server:
 }
 
 func TestEnvOverrides(t *testing.T) {
-	t.Setenv("RATEL_GRPC_ADDR", ":19999")
-	t.Setenv("RATEL_REDIS_ADDR", "redis:6379")
-	t.Setenv("RATEL_REDIS_DB", "3")
-	t.Setenv("RATEL_METRICS_ENABLED", "false")
-	t.Setenv("RATEL_LOG_LEVEL", "debug")
+	t.Setenv("LAYLA_GRPC_ADDR", ":19999")
+	t.Setenv("LAYLA_REDIS_ADDR", "redis:6379")
+	t.Setenv("LAYLA_REDIS_DB", "3")
+	t.Setenv("LAYLA_METRICS_ENABLED", "false")
+	t.Setenv("LAYLA_LOG_LEVEL", "debug")
 
 	path := writeConfig(t, "server: {}\n")
 	cfg, err := Load(path)
@@ -111,10 +111,10 @@ func TestEnvOverrides(t *testing.T) {
 }
 
 func TestEnvInvalidDB(t *testing.T) {
-	t.Setenv("RATEL_REDIS_DB", "not-an-int")
+	t.Setenv("LAYLA_REDIS_DB", "not-an-int")
 	path := writeConfig(t, "server: {}\n")
 	if _, err := Load(path); err == nil {
-		t.Fatal("Load() error = nil, want error for invalid RATEL_REDIS_DB")
+		t.Fatal("Load() error = nil, want error for invalid LAYLA_REDIS_DB")
 	}
 }
 

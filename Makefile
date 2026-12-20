@@ -10,10 +10,10 @@ all: fmt lint test-race build
 
 build:
 	mkdir -p bin
-	CGO_ENABLED=0 $(GO) build -trimpath -ldflags "$(LDFLAGS)" -o bin/ratel ./cmd/ratel
+	CGO_ENABLED=0 $(GO) build -trimpath -ldflags "$(LDFLAGS)" -o bin/layla ./cmd/layla
 
 run:
-	$(GO) run ./cmd/ratel -config config.yaml
+	$(GO) run ./cmd/layla -config config.yaml
 
 test:
 	$(GO) test ./...
@@ -45,7 +45,7 @@ proto:
 		$(PROTO_FILES)
 
 docker-build:
-	docker build -f deploy/Dockerfile --build-arg VERSION=$(VERSION) -t ratel:$(VERSION) .
+	docker build -f deploy/Dockerfile --build-arg VERSION=$(VERSION) -t layla:$(VERSION) .
 
 compose-up:
 	docker compose -f deploy/docker-compose.yml up --build

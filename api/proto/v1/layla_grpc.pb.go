@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v3.21.12
-// source: api/proto/v1/ratel.proto
+// source: api/proto/v1/layla.proto
 
-package ratelv1
+package laylav1
 
 import (
 	context "context"
@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RateLimiter_Allow_FullMethodName = "/ratel.v1.RateLimiter/Allow"
+	RateLimiter_Allow_FullMethodName = "/layla.v1.RateLimiter/Allow"
 )
 
 // RateLimiterClient is the client API for RateLimiter service.
@@ -114,7 +114,7 @@ func _RateLimiter_Allow_Handler(srv interface{}, ctx context.Context, dec func(i
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var RateLimiter_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "ratel.v1.RateLimiter",
+	ServiceName: "layla.v1.RateLimiter",
 	HandlerType: (*RateLimiterServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -123,5 +123,5 @@ var RateLimiter_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "api/proto/v1/ratel.proto",
+	Metadata: "api/proto/v1/layla.proto",
 }
